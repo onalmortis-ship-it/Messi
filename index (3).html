@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Messi World Cup Journey</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            font-size: large;
+            background-color: whitesmoke;
+            color: black;
+            margin: medium;
+            padding: medium;
+            transition: 0.5s;
+        }
+
+        .dark-mode {
+            background-color: black;
+            color: white;
+        }
+
+        header {
+            background-color: skyblue;
+            padding: large;
+            text-align: center;
+            border-radius: medium;
+        }
+
+        nav a {
+            margin: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: large;
+            border-bottom: thin solid gray;
+        }
+
+        .image-container {
+            position: relative;
+            float: left;
+            margin-right: 20px;
+            width: 250px;
+            height: 250px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 90%;
+            border-radius: medium;
+            border: thick solid white;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: gold;
+            color: black;
+            padding: 5px;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: small;
+        }
+
+        h2 {
+            font-style: italic;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            border: thin solid gray;
+            padding: small;
+            text-align: left;
+            color: black;
+        }
+
+        #hidden-info {
+            display: none;
+            color: blue;
+            background-color: lightyellow;
+            padding: medium;
+            border-radius: small;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="main-title">Messi's World Cup Glory</h1>
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#stats">Statistics</a>
+            <a href="#interact">Interact</a>
+        </nav>
+    </header>
+
+    <section id="intro">
+        <h2>The Journey to the Star (and his 1st fan)</h2>
+        
+        <div class="image-container">
+            <img src="https://i.ibb.co.com/Df03q4MQ/IMG-20260514-200747-400.jpg" alt="n1 fans face" class="profile-img">
+            <div class="badge">CHAMPION</div>
+        </div>
+
+        <p>Lionel Messi achieved his ultimate dream in Qatar 2022. This project tracks his incredible path from a young talent in Germany 2006 to a world champion and legend of the game. He has inspired millions with his resilience and skill on the pitch.</p>
+        
+        <button onclick="toggleInfo()">Show Legend Fact</button>
+        <div id="hidden-info">
+            <p>Messi holds the record for most appearances in World Cup history with 26 matches!</p>
+        </div>
+    </section>
+
+    <section id="stats">
+        <h2>World Cup Statistics</h2>
+        <table>
+            <tr>
+                <th>Year</th>
+                <th>Host</th>
+                <th>Apps</th>
+                <th>Goals</th>
+                <th>Result</th>
+            </tr>
+            <tr><td>2006</td><td>Germany</td><td>3</td><td>1</td><td>Quarter-Final</td></tr>
+            <tr><td>2010</td><td>South Africa</td><td>5</td><td>0</td><td>Quarter-Final</td></tr>
+            <tr><td>2014</td><td>Brazil</td><td>7</td><td>4</td><td>Finalist</td></tr>
+            <tr><td>2018</td><td>Russia</td><td>4</td><td>1</td><td>Round of 16</td></tr>
+            <tr><td>2022</td><td>Qatar</td><td>7</td><td>7</td><td>Winner</td></tr>
+            <tr><td>Total</td><td>Global</td><td>26</td><td>13</td><td>Champion</td></tr>
+            <tr><td>Awards</td><td>Golden Ball</td><td>2014</td><td>2022</td><td>2 Times</td></tr>
+            <tr><td>Record</td><td>Matches</td><td>26</td><td>Apps</td><td>Record</td></tr>
+            <tr><td>Career</td><td>Total</td><td>1000+</td><td>800+</td><td>Legend</td></tr>
+            <tr><td>Status</td><td>GOAT</td><td>Yes</td><td>Yes</td><td>Confirmed</td></tr>
+        </table>
+    </section>
+
+    <section id="interact">
+        <h3>Fan Interaction</h3>
+        <input type="text" id="userInput" placeholder="Enter Fan Name">
+        <button onclick="personalizeGreeting()">Sign Guestbook</button>
+        <br><br>
+        <p id="status-box">Current View: Light Mode</p>
+        <button onclick="changeMode()">Toggle Dark Mode</button>
+        <button onclick="showPopUp()">Quick Messi Fact</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Messi WC Project | SAT 10th Grade Info Lesson</p>
+    </footer>
+
+    <script>
+        function personalizeGreeting() {
+            var name = document.getElementById("userInput").value;
+            if (name) {
+                document.getElementById("main-title").innerHTML = "Welcome to the Journey, " + name + "!";
+            }
+        }
+
+        function changeMode() {
+            document.body.classList.toggle("dark-mode");
+            var status = document.getElementById("status-box");
+            if (document.body.classList.contains("dark-mode")) {
+                status.innerHTML = "Current View: Dark Mode";
+            } else {
+                status.innerHTML = "Current View: Light Mode";
+            }
+        }
+
+        function showPopUp() {
+            alert("Messi scored in every single knockout round of the 2022 World Cup!");
+        }
+
+        function toggleInfo() {
+            var box = document.getElementById("hidden-info");
+            if (box.style.display === "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
